@@ -4,9 +4,10 @@ import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { QrCode, CheckCircle2, Clock, PackageSearch } from "lucide-react";
-import { MoliCompanion } from "@/components/MoliCompanion";
+import { MoliCompanion } from "@/components/brand/MoliCompanion";
 import { DemoBanner } from "@/components/DemoBanner";
-import type { Order } from "@/lib/types";
+import { demoOrderService } from "@/services/mock-adapter";
+import type { Order } from "@/types/order";
 
 function formatRp(n: number) {
   return "Rp" + n.toLocaleString("id-ID");
@@ -27,11 +28,9 @@ function PaymentContent() {
       setLoading(false);
       return;
     }
-    fetch(`/api/orders/${encodeURIComponent(orderNumber)}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.order) setOrder(d.order);
-      })
+    demoOrderService
+      .getOrder(orderNumber)
+      .then((found) => setOrder(found))
       .finally(() => setLoading(false));
   };
 
@@ -45,21 +44,14 @@ function PaymentContent() {
     setSubmitting(true);
     setFeedback(null);
     try {
-      const res = await fetch(
-        `/api/orders/${encodeURIComponent(order.order_number)}/confirm-payment`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ payerNote }),
-        }
+      const data = await demoOrderService.submitPaymentConfirmation(
+        order.order_number,
+        payerNote
       );
-      const data = await res.json();
-      if (res.ok) {
-        setFeedback(data.message);
-        loadOrder();
-      } else {
-        setFeedback(data.error || "Gagal mengirim konfirmasi");
-      }
+      setFeedback(data.message);
+      loadOrder();
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : "Gagal mengirim konfirmasi");
     } finally {
       setSubmitting(false);
     }

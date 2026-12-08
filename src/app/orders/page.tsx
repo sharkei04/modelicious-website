@@ -4,10 +4,11 @@ import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, CheckCircle2, Clock, PackageCheck } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { MoliCompanion } from "@/components/MoliCompanion";
+import { useCart } from "@/components/cart/CartProvider";
+import { MoliCompanion } from "@/components/brand/MoliCompanion";
 import { DemoBanner } from "@/components/DemoBanner";
-import type { Order } from "@/lib/types";
+import { demoOrderService } from "@/services/mock-adapter";
+import type { Order } from "@/types/order";
 
 const STEPS = [
   { key: "menunggu_pembayaran", label: "Menunggu Pembayaran" },
@@ -38,13 +39,12 @@ function OrdersContent() {
     setLoading(true);
     setNotFound(false);
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(clean)}`);
-      const data = await res.json();
-      if (!res.ok || !data.order) {
+      const found = await demoOrderService.getOrder(clean);
+      if (!found) {
         setOrder(null);
         setNotFound(true);
       } else {
-        setOrder(data.order);
+        setOrder(found);
       }
     } finally {
       setLoading(false);

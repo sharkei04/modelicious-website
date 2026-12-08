@@ -4,9 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Ticket, CheckCircle2, ArrowRight } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { MoliCompanion } from "@/components/MoliCompanion";
+import { useCart } from "@/components/cart/CartProvider";
+import { MoliCompanion } from "@/components/brand/MoliCompanion";
 import { DemoBanner } from "@/components/DemoBanner";
+import { demoOrderService, demoSpinService } from "@/services/mock-adapter";
 
 function formatRp(n: number) {
   return "Rp" + n.toLocaleString("id-ID");
@@ -43,28 +44,13 @@ export default function CheckoutPage() {
     if (!voucherInput.trim()) return;
     setVoucherMsg(null);
     try {
-      const res = await fetch("/api/vouchers/validate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: voucherInput, subtotal }),
+      await demoSpinService.validateVoucher(voucherInput, subtotal);
+    } catch (err) {
+      setAppliedVoucher(null);
+      setVoucherMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Voucher tidak valid",
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setAppliedVoucher(null);
-        setVoucherMsg({ type: "err", text: data.error || "Voucher tidak valid" });
-      } else {
-        setAppliedVoucher({
-          code: data.voucher.code,
-          label: data.voucher.reward_label,
-          discountAmount: data.discountAmount,
-        });
-        setVoucherMsg({
-          type: "ok",
-          text: `Voucher "${data.voucher.reward_label}" diterapkan!`,
-        });
-      }
-    } catch {
-      setVoucherMsg({ type: "err", text: "Gagal memeriksa voucher" });
     }
   };
 
@@ -75,35 +61,25 @@ export default function CheckoutPage() {
     setErrorMsg(null);
 
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName,
-          customerWhatsapp,
-          pickupOption,
-          notes,
-          voucherCode: appliedVoucher?.code || null,
-          items: items.map((i) => ({
-            productId: i.productId,
-            quantity: i.quantity,
-            toppingIds: i.toppingIds,
-            notes: i.notes,
-          })),
-        }),
+      const data = await demoOrderService.createOrder({
+        customerName,
+        customerWhatsapp,
+        pickupOption,
+        notes,
+        voucherCode: appliedVoucher?.code || null,
+        items: items.map((i) => ({
+          productId: i.productId,
+          quantity: i.quantity,
+          toppingIds: i.toppingIds,
+          notes: i.notes,
+        })),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setErrorMsg(data.error || "Gagal membuat pesanan");
-        setSubmitting(false);
-        return;
-      }
 
       addRecentOrder(data.order_number);
       clearCart();
       router.push(`/payment?order=${encodeURIComponent(data.order_number)}`);
-    } catch {
-      setErrorMsg("Terjadi kesalahan jaringan");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Gagal membuat pesanan demo");
       setSubmitting(false);
     }
   };

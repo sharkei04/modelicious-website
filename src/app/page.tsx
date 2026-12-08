@@ -7,39 +7,15 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { WhySection } from "@/components/home/WhySection";
 import { SignatureSection } from "@/components/home/SignatureSection";
 import { MeetMoliSection } from "@/components/home/MeetMoliSection";
-import { getDb } from "@/lib/db";
 import { SIGNATURE_PRODUCT, DEFAULT_TOPPINGS } from "@/data/catalog";
 import type { Product, Topping } from "@/types/product";
-import type { Review } from "@/types/review";
-
-export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  const db = getDb();
-  const dbProduct = db
-    .prepare("SELECT * FROM products ORDER BY id ASC LIMIT 1")
-    .get() as Product | undefined;
-  const dbToppings = db
-    .prepare("SELECT * FROM toppings ORDER BY id ASC")
-    .all() as unknown as Topping[];
-  const reviews = db
-    .prepare("SELECT * FROM reviews WHERE is_approved = 1 ORDER BY id DESC LIMIT 3")
-    .all() as unknown as Review[];
-
-  const reviewCountRow = db
-    .prepare(
-      "SELECT COUNT(*) as c, COALESCE(AVG(rating), 0) as avg FROM reviews WHERE is_approved = 1"
-    )
-    .get() as { c: number; avg: number };
-
-  const product: Product = dbProduct
-    ? { ...dbProduct }
-    : { id: 1, ...SIGNATURE_PRODUCT };
-  const toppings: Topping[] =
-    dbToppings.length > 0
-      ? dbToppings.map((t) => ({ ...t }))
-      : DEFAULT_TOPPINGS.map((t, i) => ({ id: i + 1, ...t }));
-  const plainReviews: Review[] = reviews.map((r) => ({ ...r }));
+  const product: Product = { id: 1, ...SIGNATURE_PRODUCT };
+  const toppings: Topping[] = DEFAULT_TOPPINGS.map((t, i) => ({
+    id: i + 1,
+    ...t,
+  }));
 
   return (
     <div className="overflow-hidden">
@@ -125,6 +101,7 @@ export default function HomePage() {
             <img
               src="/assets/brand/moli-lucky.png"
               alt="Moli Lucky"
+              loading="lazy"
               className="w-28 sm:w-36 h-auto object-contain animate-moli-float"
             />
             <div className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center shrink-0">
@@ -137,6 +114,7 @@ export default function HomePage() {
               <img
                 src="/assets/components/spin-wheel-disc.svg"
                 alt="Preview roda keberuntungan Modelicious"
+                loading="lazy"
                 className="w-full h-full object-contain drop-shadow-md"
               />
               <img
@@ -171,52 +149,28 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {plainReviews.length === 0 ? (
-            <div className="moli-card p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-              <MoliCompanion
-                expression="loving"
-                bubble="Belum ada ulasan nih! Sudah coba? Tell me what you think!"
-                size="md"
-              />
-              <div className="space-y-3">
-                <div className="flex items-center justify-center sm:justify-start gap-1 text-[#FFA6AD]">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className="w-5 h-5" />
-                  ))}
-                </div>
-                <p className="text-sm text-[#783C48]/85 max-w-md">
-                  Belum ada testimoni yang masuk. Kami tidak menampilkan rating atau ulasan
-                  palsu.
-                </p>
-                <Link href="/reviews" className="btn-cream-pill px-5 py-2.5 text-sm">
-                  <Star className="w-4 h-4 text-[#783C48]" />
-                  <span>Kunjungi Halaman Reviews</span>
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <p className="text-sm font-semibold text-[#4A5529]">
-                Rata-rata rating: {Number(reviewCountRow.avg).toFixed(1)} / 5 (
-                {reviewCountRow.c} ulasan)
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {plainReviews.map((r) => (
-                  <div key={r.id} className="moli-card p-5 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="font-heading-moli font-bold text-[#783C48]">
-                        {r.customer_name}
-                      </span>
-                      <span className="text-xs font-bold text-[#783C48]">
-                        {r.rating}/5 ★
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#783C48]/85 line-clamp-3">{r.comment}</p>
-                  </div>
+          <div className="moli-card p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
+            <MoliCompanion
+              expression="loving"
+              bubble="Belum ada ulasan nih! Sudah coba? Tell me what you think!"
+              size="md"
+            />
+            <div className="space-y-3">
+              <div className="flex items-center justify-center sm:justify-start gap-1 text-[#FFA6AD]">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="w-5 h-5" />
                 ))}
               </div>
+              <p className="text-sm text-[#783C48]/85 max-w-md">
+                Belum ada testimoni yang masuk. Kami tidak menampilkan rating atau ulasan
+                palsu.
+              </p>
+              <Link href="/reviews" className="btn-cream-pill px-5 py-2.5 text-sm">
+                <Star className="w-4 h-4 text-[#783C48]" />
+                <span>Kunjungi Halaman Reviews</span>
+              </Link>
             </div>
-          )}
+          </div>
         </div>
       </section>
     </div>
