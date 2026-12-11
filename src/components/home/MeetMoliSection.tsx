@@ -4,7 +4,7 @@ import { MoliCompanion } from "@/components/brand/MoliCompanion";
 export function MeetMoliSection() {
   return (
     <section className="py-16 px-4 sm:px-6 bg-[#FFC6CB]/25">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div data-reveal className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div className="md:col-span-5 flex justify-center">
           <MoliCompanion
             expression="happy"

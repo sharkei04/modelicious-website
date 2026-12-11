@@ -7,6 +7,8 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { WhySection } from "@/components/home/WhySection";
 import { SignatureSection } from "@/components/home/SignatureSection";
 import { MeetMoliSection } from "@/components/home/MeetMoliSection";
+import { TeamSection } from "@/components/home/TeamSection";
+import { HomeMotion } from "@/components/motion/HomeMotion";
 import { SIGNATURE_PRODUCT, DEFAULT_TOPPINGS } from "@/data/catalog";
 import type { Product, Topping } from "@/types/product";
 
@@ -18,7 +20,8 @@ export default function HomePage() {
   }));
 
   return (
-    <div className="overflow-hidden">
+    <HomeMotion>
+      <div className="overflow-hidden">
       {/* 01 HERO */}
       <HeroSection product={product} />
 
@@ -35,9 +38,12 @@ export default function HomePage() {
       {/* 04 MEET MOLI */}
       <MeetMoliSection />
 
+      {/* MEET OUR TEAM */}
+      <TeamSection />
+
       {/* 05 E-BOOK PREVIEW */}
       <section className="py-16 px-4 sm:px-6 bg-gingham-pink">
-        <div className="max-w-5xl mx-auto moli-card p-6 sm:p-10 bg-[#FFFDF8] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div data-reveal className="max-w-5xl mx-auto moli-card p-6 sm:p-10 bg-[#FFFDF8] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-5 flex justify-center">
             <div className="relative p-3 rounded-3xl bg-[#FAEBCC] border-2 border-[#FFC6CB] shadow-[0_12px_24px_rgba(120,60,72,0.16)] -rotate-2">
               <img
@@ -73,7 +79,7 @@ export default function HomePage() {
 
       {/* 06 SPIN & WIN */}
       <section className="py-16 px-4 sm:px-6 bg-[#CEDA92]/30">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div data-reveal className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFFDF8] border border-[#FFA6AD] text-[#783C48] text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-[#A4B14A]" />
@@ -149,7 +155,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="moli-card p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
+          <div data-reveal className="moli-card p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
             <MoliCompanion
               expression="loving"
               bubble="Belum ada ulasan nih! Sudah coba? Tell me what you think!"
@@ -173,6 +179,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </HomeMotion>
   );
 }

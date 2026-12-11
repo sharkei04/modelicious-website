@@ -29,25 +29,38 @@
   --font-body: "Poppins", system-ui, -apple-system, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+@theme inline {
+  --color-olive: var(--olive);
+  --color-pastel-lime: var(--pastel-lime);
+  --color-coral-pink: var(--coral-pink);
+  --color-blush-pink: var(--blush-pink);
+  --color-vanilla-cream: var(--vanilla-cream);
+  --color-deep-rose: var(--deep-rose);
+  --color-deep-olive: var(--deep-olive);
+  --color-soft-white: var(--soft-white);
+
+  --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
-:focus-visible {
-  outline: 3px solid var(--deep-rose);
-  outline-offset: 2px;
-}
+@layer base {
+  * {
+    @apply box-border;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  :focus-visible {
+    outline: 3px solid var(--deep-rose);
+    outline-offset: 2px;
+  }
 
-body {
-  margin: 0;
-  background-color: var(--vanilla-cream);
-  color: var(--deep-rose);
-  font-family: var(--font-body);
-  overflow-x: hidden;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-vanilla-cream text-deep-rose font-sans overflow-x-hidden antialiased;
+  }
 }
 
 /* Gingham Pastel Panel Accents */
@@ -67,146 +80,81 @@ body {
   background-size: 36px 36px;
 }
 
-/* Glossy Tactile Kawaii Pill Buttons (Darker border + inner highlight + pressed state) */
-.btn-glossy-pink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(180deg, #FFB8BF 0%, #FFA6AD 55%, #F28892 100%);
-  color: #54222D;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  border-radius: 9999px;
-  border: 2px solid var(--coral-border);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 253, 248, 0.65),
-    0 5px 0 var(--coral-shadow),
-    0 8px 16px rgba(120, 60, 72, 0.16);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  cursor: pointer;
-}
-
-.btn-glossy-pink:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.03);
-}
-
-.btn-glossy-pink:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 253, 248, 0.5),
-    0 2px 0 var(--coral-shadow),
-    0 4px 8px rgba(120, 60, 72, 0.12);
-}
-
-.btn-glossy-pink:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn-glossy-olive {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(180deg, #CEDA92 0%, #A4B14A 70%, #8E9B3B 100%);
-  color: #2E3616;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  border-radius: 9999px;
-  border: 2px solid var(--olive-border);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 253, 248, 0.65),
-    0 5px 0 var(--olive-shadow),
-    0 8px 16px rgba(74, 85, 41, 0.16);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  cursor: pointer;
-}
-
-.btn-glossy-olive:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.03);
-}
-
-.btn-glossy-olive:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 253, 248, 0.5),
-    0 2px 0 var(--olive-shadow),
-    0 4px 8px rgba(74, 85, 41, 0.12);
-}
-
-.btn-cream-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--soft-white);
-  color: var(--deep-rose);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  border-radius: 9999px;
-  border: 2px solid var(--coral-pink);
-  box-shadow: 0 4px 0 var(--blush-pink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  cursor: pointer;
-}
-
-.btn-cream-pill:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.btn-cream-pill:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--blush-pink);
-}
-
-/* Pastel Card Shells (consistent 24px radius) */
-.moli-card {
-  background-color: var(--soft-white);
-  border: 2.5px solid var(--blush-pink);
-  border-radius: 24px;
-  box-shadow: 0 6px 0 rgba(255, 166, 173, 0.45), 0 12px 24px rgba(120, 60, 72, 0.08);
-}
-
-.moli-card-olive {
-  background-color: var(--soft-white);
-  border: 2.5px solid var(--pastel-lime);
-  border-radius: 24px;
-  box-shadow: 0 6px 0 rgba(164, 177, 74, 0.4), 0 12px 24px rgba(74, 85, 41, 0.08);
-}
-
-/* Gentle Animations */
-@keyframes moli-float {
-  0%, 100% {
-    transform: translateY(0px);
+@layer components {
+  .btn-glossy-pink {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold cursor-pointer transition-all duration-150 disabled:opacity-55 disabled:cursor-not-allowed;
+    font-family: var(--font-heading);
+    background: linear-gradient(180deg, #FFB8BF 0%, #FFA6AD 55%, #F28892 100%);
+    color: #54222D;
+    border: 2px solid var(--coral-border);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 253, 248, 0.65),
+      0 5px 0 var(--coral-shadow),
+      0 8px 16px rgba(120, 60, 72, 0.16);
   }
-  50% {
-    transform: translateY(-8px);
+
+  .btn-glossy-pink:hover:not(:disabled) {
+    @apply -translate-y-0.5 brightness-[1.03];
+  }
+
+  .btn-glossy-pink:active:not(:disabled) {
+    @apply translate-y-[3px];
+    box-shadow:
+      inset 0 2px 0 rgba(255, 253, 248, 0.5),
+      0 2px 0 var(--coral-shadow),
+      0 4px 8px rgba(120, 60, 72, 0.12);
+  }
+
+  .btn-glossy-olive {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold cursor-pointer transition-all duration-150 disabled:opacity-55 disabled:cursor-not-allowed;
+    font-family: var(--font-heading);
+    background: linear-gradient(180deg, #CEDA92 0%, #A4B14A 70%, #8E9B3B 100%);
+    color: #2E3616;
+    border: 2px solid var(--olive-border);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 253, 248, 0.65),
+      0 5px 0 var(--olive-shadow),
+      0 8px 16px rgba(74, 85, 41, 0.16);
+  }
+
+  .btn-glossy-olive:hover:not(:disabled) {
+    @apply -translate-y-0.5 brightness-[1.03];
+  }
+
+  .btn-glossy-olive:active:not(:disabled) {
+    @apply translate-y-[3px];
+    box-shadow:
+      inset 0 2px 0 rgba(255, 253, 248, 0.5),
+      0 2px 0 var(--olive-shadow),
+      0 4px 8px rgba(74, 85, 41, 0.12);
+  }
+
+  .btn-cream-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-soft-white text-deep-rose font-bold border-2 border-coral-pink cursor-pointer transition-all duration-150 disabled:opacity-55 disabled:cursor-not-allowed;
+    font-family: var(--font-heading);
+    box-shadow: 0 4px 0 var(--blush-pink);
+  }
+
+  .btn-cream-pill:hover:not(:disabled) {
+    @apply -translate-y-0.5;
+  }
+
+  .btn-cream-pill:active:not(:disabled) {
+    @apply translate-y-0.5;
+    box-shadow: 0 2px 0 var(--blush-pink);
+  }
+
+  .moli-card {
+    @apply bg-soft-white border-[2.5px] border-blush-pink rounded-[24px];
+    box-shadow: 0 6px 0 rgba(255, 166, 173, 0.45), 0 12px 24px rgba(120, 60, 72, 0.08);
+  }
+
+  .moli-card-olive {
+    @apply bg-soft-white border-[2.5px] border-pastel-lime rounded-[24px];
+    box-shadow: 0 6px 0 rgba(164, 177, 74, 0.4), 0 12px 24px rgba(74, 85, 41, 0.08);
   }
 }
 
-@keyframes sparkle-pulse {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.14) rotate(6deg);
-    opacity: 1;
-  }
-}
-
-.animate-moli-float {
-  animation: moli-float 3.4s ease-in-out infinite;
-}
-
-.animate-sparkle {
-  animation: sparkle-pulse 2.8s ease-in-out infinite;
-}
-
-/* Display Typography with Soft Offset Shadow */
 .font-display-moli {
   font-family: var(--font-display);
   text-shadow:
@@ -218,12 +166,25 @@ body {
   font-family: var(--font-heading);
 }
 
+/* Subtle CSS fallback for mascot float when GSAP wrapper isn't present */
+@keyframes moli-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-moli-float {
+  animation: moli-float 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-moli-float,
-  .animate-sparkle {
+  .animate-moli-float {
     animation: none !important;
   }
-  * {
+  html {
     scroll-behavior: auto !important;
   }
 }

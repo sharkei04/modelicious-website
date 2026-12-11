@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import type { Reward } from "@/types/reward";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { WheelPointer } from "./WheelPointer";
 
 interface WheelProps {
@@ -17,6 +18,24 @@ export function Wheel({
   spinning,
   reducedMotion = false,
 }: WheelProps) {
+  const discRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!discRef.current) return;
+      if (spinning) {
+        gsap.to(discRef.current, {
+          rotation,
+          duration: reducedMotion ? 0.15 : 4.2,
+          ease: "power4.out",
+        });
+      } else {
+        gsap.set(discRef.current, { rotation });
+      }
+    },
+    { dependencies: [rotation, spinning, reducedMotion] }
+  );
+
   return (
     <div className="relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] lg:w-[420px] lg:h-[420px] flex items-center justify-center">
       {/* Soft luminous rim glow */}
@@ -28,15 +47,8 @@ export function Wheel({
       <WheelPointer />
 
       <div
-        className="relative w-full h-full rounded-full drop-shadow-[0_16px_28px_rgba(120,60,72,0.22)]"
-        style={{
-          transform: `rotate(${rotation}deg)`,
-          transition: spinning
-            ? reducedMotion
-              ? "transform 0.15s ease-out"
-              : "transform 4.2s cubic-bezier(0.15, 0.85, 0.25, 1)"
-            : "none",
-        }}
+        ref={discRef}
+        className="relative w-full h-full rounded-full drop-shadow-[0_16px_28px_rgba(120,60,72,0.22)] will-change-transform"
         role="img"
         aria-label={`Roda keberuntungan Modelicious dengan ${rewards.length || 6} hadiah`}
       >

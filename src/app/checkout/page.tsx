@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Ticket, CheckCircle2, ArrowRight } from "lucide-react";
+import { Ticket, CheckCircle2, ArrowRight, QrCode, Banknote } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import { MoliCompanion } from "@/components/brand/MoliCompanion";
 import { DemoBanner } from "@/components/DemoBanner";
@@ -22,6 +22,7 @@ export default function CheckoutPage() {
   const [pickupOption, setPickupOption] = useState<"booth_pickup" | "pre_order">(
     "booth_pickup"
   );
+  const [paymentMethod, setPaymentMethod] = useState<"qris" | "cash">("qris");
   const [notes, setNotes] = useState("");
 
   const [voucherInput, setVoucherInput] = useState("");
@@ -77,7 +78,9 @@ export default function CheckoutPage() {
 
       addRecentOrder(data.order_number);
       clearCart();
-      router.push(`/payment?order=${encodeURIComponent(data.order_number)}`);
+      router.push(
+        `/payment?order=${encodeURIComponent(data.order_number)}&method=${paymentMethod}`
+      );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Gagal membuat pesanan demo");
       setSubmitting(false);
@@ -180,6 +183,69 @@ export default function CheckoutPage() {
                 </button>
               </div>
             </div>
+
+            <div className="space-y-1.5">
+              <span className="block text-xs font-bold text-[#4A5529]">
+                Metode Pembayaran
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("qris")}
+                  className={`p-3 rounded-2xl border-2 text-left text-sm flex items-center gap-2 cursor-pointer ${
+                    paymentMethod === "qris"
+                      ? "bg-[#FFC6CB]/45 border-[#F0494D] font-bold text-[#783C48]"
+                      : "bg-[#FFFDF8] border-[#CEDA92] text-[#783C48]"
+                  }`}
+                >
+                  <QrCode className="w-4 h-4 shrink-0" />
+                  <span>QRIS</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("cash")}
+                  className={`p-3 rounded-2xl border-2 text-left text-sm flex items-center gap-2 cursor-pointer ${
+                    paymentMethod === "cash"
+                      ? "bg-[#FFC6CB]/45 border-[#F0494D] font-bold text-[#783C48]"
+                      : "bg-[#FFFDF8] border-[#CEDA92] text-[#783C48]"
+                  }`}
+                >
+                  <Banknote className="w-4 h-4 shrink-0" />
+                  <span>Tunai (Cash)</span>
+                </button>
+              </div>
+            </div>
+
+            {paymentMethod === "qris" ? (
+              <div className="rounded-3xl border-2 border-[#FFC6CB] bg-[#FAEBCC]/60 p-5 text-center space-y-3">
+                <h3 className="font-heading-moli font-bold text-lg text-[#783C48]">
+                  Scan QRIS untuk Membayar
+                </h3>
+                <p className="text-xs text-[#783C48]/85 max-w-sm mx-auto">
+                  Pindai kode QRIS berikut menggunakan aplikasi e-wallet atau mobile banking
+                  yang mendukung QRIS.
+                </p>
+                <div className="bg-[#FFFDF8] p-3 rounded-2xl border-2 border-[#CEDA92] inline-block shadow-sm">
+                  <img
+                    src="/assets/brand/qris.jpeg"
+                    alt="Kode QRIS Pembayaran Modelicious"
+                    className="w-52 sm:w-64 max-w-full h-auto rounded-xl object-contain mx-auto"
+                  />
+                </div>
+                <div className="pt-1">
+                  <span className="text-[11px] uppercase tracking-wider font-bold text-[#4A5529] block">
+                    Nominal Pembayaran
+                  </span>
+                  <span className="font-heading-moli font-bold text-2xl text-[#783C48]">
+                    {formatRp(total)}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border-2 border-[#CEDA92] bg-[#FFFDF8] p-4 text-xs sm:text-sm text-[#4A5529]">
+                Pembayaran tunai dilakukan secara langsung saat pengambilan pesanan di booth.
+              </div>
+            )}
 
             <div className="space-y-1">
               <label htmlFor="co-notes" className="block text-xs font-bold text-[#4A5529]">

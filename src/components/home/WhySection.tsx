@@ -37,10 +37,11 @@ export function WhySection() {
           title="Tradisi Palembang dalam Dunia Moli"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {BENEFITS.map((b) => (
             <div
               key={b.title}
+              data-stagger-item
               className={`${b.cardClass} p-6 text-center space-y-3 hover:-translate-y-1 transition-transform`}
             >
               <div

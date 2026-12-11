@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { QrCode, CheckCircle2, Clock, PackageSearch } from "lucide-react";
+import { CheckCircle2, Clock, PackageSearch } from "lucide-react";
 import { MoliCompanion } from "@/components/brand/MoliCompanion";
 import { DemoBanner } from "@/components/DemoBanner";
 import { demoOrderService } from "@/services/mock-adapter";
@@ -16,6 +16,7 @@ function formatRp(n: number) {
 function PaymentContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order") || "";
+  const paymentMethod = searchParams.get("method") === "cash" ? "cash" : "qris";
 
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
@@ -81,8 +82,8 @@ function PaymentContent() {
           size="sm"
           bubblePosition="top"
         />
-        <h1 className="font-display-moli text-3xl sm:text-4xl text-[#F0494D]">
-          Pembayaran QRIS
+        <h1 className="font-display-moli text-3xl sm:text-4xl text-[#783C48]">
+          {paymentMethod === "qris" ? "Scan QRIS untuk Membayar" : "Pembayaran Tunai"}
         </h1>
         <p className="text-sm text-[#783C48]/85">
           Nomor Pesanan:{" "}
@@ -102,14 +103,27 @@ function PaymentContent() {
           </p>
         </div>
 
-        {/* QRIS Placeholder */}
-        <div className="mx-auto max-w-[240px] rounded-3xl border-[3px] border-dashed border-[#FFA6AD] bg-[#FFFDF8] p-5 space-y-2">
-          <QrCode className="w-28 h-28 mx-auto text-[#783C48]/80" />
-          <p className="text-xs font-bold text-[#783C48]">QRIS Placeholder</p>
-          <p className="text-[11px] text-[#783C48]/75 leading-snug">
-            QRIS merchant resmi sedang dalam proses verifikasi. Pembayaran diverifikasi secara manual oleh Admin.
-          </p>
-        </div>
+        {paymentMethod === "qris" ? (
+          <div className="mx-auto max-w-sm rounded-3xl border-2 border-[#FFC6CB] bg-[#FAEBCC]/60 p-5 space-y-3">
+            <h2 className="font-heading-moli font-bold text-lg text-[#783C48]">
+              Scan QRIS untuk Membayar
+            </h2>
+            <p className="text-xs text-[#783C48]/85 leading-snug">
+              Pindai kode QRIS di bawah menggunakan aplikasi pembayaran yang mendukung QRIS.
+            </p>
+            <div className="bg-[#FFFDF8] p-3 rounded-2xl border-2 border-[#CEDA92] inline-block shadow-sm">
+              <img
+                src="/assets/brand/qris.jpeg"
+                alt="Kode QRIS Pembayaran Modelicious"
+                className="w-56 sm:w-64 max-w-full h-auto rounded-xl object-contain mx-auto"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="mx-auto max-w-sm rounded-2xl border-2 border-[#CEDA92] bg-[#FAEBCC]/50 p-4 text-xs sm:text-sm text-[#4A5529]">
+            Metode pembayaran yang dipilih: <strong>Tunai (Cash)</strong> saat pengambilan pesanan.
+          </div>
+        )}
 
         {/* Status Banner */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAEBCC] border border-[#FFC6CB] text-xs sm:text-sm font-bold text-[#783C48]">
