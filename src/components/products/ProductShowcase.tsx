@@ -67,12 +67,9 @@ export function ProductShowcase({ product, toppings }: ProductShowcaseProps) {
           </span>
           <img
             src={product.image_url}
-            alt={product.name}
-            className="w-64 sm:w-72 h-auto object-contain my-4 drop-shadow-[0_12px_18px_rgba(120,60,72,0.16)]"
+            alt="Model Ikan Kuah Merah Modelicious"
+            className="w-64 sm:w-72 h-auto object-contain object-center my-4 drop-shadow-[0_12px_18px_rgba(120,60,72,0.16)]"
           />
-          <p className="text-xs text-[#783C48]/75 text-center font-medium">
-            Ilustrasi produk sementara (bukan foto makanan asli)
-          </p>
         </div>
 
         <div className="bg-[#FFFDF8] rounded-2xl p-4 border-2 border-[#CEDA92] space-y-2 text-sm">

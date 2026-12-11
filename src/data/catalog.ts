@@ -9,7 +9,7 @@ export const SIGNATURE_PRODUCT: Omit<Product, "id"> = {
   price: 20000,
   stock: 50,
   is_available: 1,
-  image_url: "/assets/brand/product-model-illustration.svg",
+  image_url: "/assets/brand/modelikankuahmerah.png",
   allergens:
     "Ikan, udang, kedelai, telur, serta kemungkinan alergen lain sesuai resep final (mie, kerupuk, dan bumbu perlu konfirmasi).",
 };

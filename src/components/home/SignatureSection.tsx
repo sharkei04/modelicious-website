@@ -41,16 +41,13 @@ export function SignatureSection({ product, toppings }: SignatureSectionProps) {
           tone="olive"
         />
 
-        <div className="moli-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div data-reveal className="moli-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-5 flex flex-col items-center">
             <img
               src={product.image_url}
-              alt={product.name}
-              className="w-56 sm:w-64 h-auto object-contain"
+              alt="Model Ikan Kuah Merah Modelicious"
+              className="w-56 sm:w-64 h-auto object-contain object-center drop-shadow-[0_10px_18px_rgba(120,60,72,0.15)]"
             />
-            <span className="mt-2 text-xs text-[#783C48]/75 font-medium">
-              Ilustrasi produk sementara
-            </span>
           </div>
 
           <div className="md:col-span-7 space-y-4">
